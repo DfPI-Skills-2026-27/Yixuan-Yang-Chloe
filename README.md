@@ -55,4 +55,5 @@ jupyter lab            # open Sound_Object_Machine.ipynb and run from top to bot
 6. **Views + 3D** – Meshy image-to-3D (TripoSR as free fallback)
 7. **Build** – Blender, driven through Blender MCP
 8. **Render** – render, orthographic views and a GLB for the web viewer
+
 Note: the web interface is in web.zip – unzip it next to server.py before running.
