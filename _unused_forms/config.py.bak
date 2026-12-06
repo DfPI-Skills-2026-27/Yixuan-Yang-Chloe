@@ -1,0 +1,53 @@
+"""
+Sound Object Machine — shared paths and settings.
+The notebook (Sound_Object_Machine.ipynb) fills these folders;
+the website (server.py) reads them.
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "som_data"
+
+# ---------------------------------------------------------------- file library (collected data)
+LIBRARY = DATA / "library"
+IMAGES_DIR = LIBRARY / "images"            # Dataset 1: museum images (Selenium + Met API)
+SOUNDS_DIR = LIBRARY / "sounds"            # Dataset 2: sounds (ESC-50 + your recordings)
+MY_SOUNDS_DIR = SOUNDS_DIR / "my_recordings"
+TEXTS_DIR = LIBRARY / "texts"              # Dataset 3: texts (titles, materials, labels, descriptions)
+IMAGES_MANIFEST = LIBRARY / "images_manifest.csv"
+SOUNDS_MANIFEST = LIBRARY / "sounds_manifest.csv"
+TEXTS_CSV = TEXTS_DIR / "texts.csv"
+
+# ---------------------------------------------------------------- analysis (model features)
+ANALYSIS = DATA / "analysis"
+SOUNDS_JSON = ANALYSIS / "sounds.json"
+IMAGES_JSON = ANALYSIS / "images.json"
+IMAGE_EMB = ANALYSIS / "clip_image_embeddings.npy"
+
+# ---------------------------------------------------------------- my translations (new data)
+DRAWINGS_DIR = DATA / "drawings"           # sound -> drawing (my drawing machine)
+OBJECTS_DIR = DATA / "objects"             # sound -> 3D object (every run of the machine)
+SAM3D_DIR = DATA / "sam3d"                 # optional .glb files made with your SAM 3D app
+CHECKPOINTS = DATA / "checkpoints"
+CLIP_MODEL = "openai/clip-vit-base-patch32"
+CLIP_DIR = CHECKPOINTS / "clip-vit-base-patch32"
+
+# ---------------------------------------------------------------- local agent and image model
+OLLAMA_URL = "http://localhost:11434"
+OLLAMA_MODEL = "llama3.2"                  # run once in Terminal:  ollama pull llama3.2
+SD_MODEL = "stabilityai/sd-turbo"          # concept image, about 2.5 GB the first time
+USE_IMAGE_GENERATION = True
+
+# ---------------------------------------------------------------- Blender
+BLENDER_APP = "/Applications/Blender.app/Contents/MacOS/Blender"
+CODEX_CONFIG = Path.home() / ".codex" / "config.toml"   # where Codex keeps your Blender MCP
+USE_LIVE_BLENDER = True                    # build each object in your open Blender through MCP
+RENDER_SAMPLES = 48                        # lower = faster render, cooler laptop
+
+PORT = 8000
+
+# ---------------------------------------------------------------- from the drawing to 3D (section 9B)
+RECON_MODE = "brief"                       # "brief": look -> modelling brief -> Blender builds it
+BRIEF_WRITER = "ollama"                    # "ollama" (local, free) or "codex" (your Codex in Terminal)
+VISION_MODEL = "qwen2.5vl:7b"              # run once in Terminal:  ollama pull qwen2.5vl:7b
+USE_DETAILED_VIEWS = True                  # Zero123++ six views of the main thing (about 3.5 GB once)
